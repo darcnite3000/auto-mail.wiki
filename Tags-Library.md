@@ -1,3 +1,5 @@
+`lib/tags.js` contains the functions that build the content, the following are exported.
+
 #### `table(Props, ExpContent, Attrs): Tag`
 
 pulls `className: string`, `style: string`, `width: string | int` and `columns: bool` from the `Props` and based on the columns setting builds a list of columns or rows out of the given content
