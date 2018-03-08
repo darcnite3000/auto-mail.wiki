@@ -72,13 +72,13 @@ _**Note:** versions are worked out after the build specific config is worked out
 
 In the above example version I pull the functions to describe the content from `../lib/tags.js` assuming the config is placed in the `src` directory. See the [Tags Library](https://github.com/darcnite3000/auto-mail/wiki/Tags-Library) for descriptions of all exposed functions.
 
-`columns` creates a `table` which assumes the inner content is a row of `td`s if you want to explicitly describe a `td`s value you use a `cell` or `td` wrapper around the content.
+[`columns`](https://github.com/darcnite3000/auto-mail/wiki/Tags-Library#columns) creates a `table` which assumes the inner content is a row of `td`s if you want to explicitly describe a `td`s value you use a `cell` or `td` wrapper around the content.
 
-`rows` is the same as `columns` but it assumes each content item is it's own row (**nb:** you cannot individually style a `tr` within auto-mail to simplify things)
+[`rows`](https://github.com/darcnite3000/auto-mail/wiki/Tags-Library#rows) is the same as `columns` but it assumes each content item is it's own row (**nb:** you cannot individually style a `tr` within auto-mail to simplify things)
 
-`text` is mostly used in the form of `text({}, 'foo')` because this form wraps the content in a div and gives the ability to pass in a `replacements` object into the props, `text('foo')` is equivalent to `'text'` as all functions in the `tags.js` allow for a `string`, as well as `Tag` functions. (**nb:** `replacedText` is a great tool for creating a `link` function as this expects a `Tag` function or `string`)
+[`text`](https://github.com/darcnite3000/auto-mail/wiki/Tags-Library#text) is mostly used in the form of `text({}, 'foo')` because this form wraps the content in a div and gives the ability to pass in a `replacements` object into the props, `text('foo')` is equivalent to `'text'` as all functions in the `tags.js` allow for a `string`, as well as `Tag` functions. (**nb:** `replacedText` is a great tool for creating a `link` function as this expects a `Tag` function or `string`)
 
-`img` is a tag that allows you to stick an image into the content and allows you with the `link` and `linkWrap` flag, wrap the tag with a link or `a` tag. `linkWrap` can also make an image unlinked if the `linkImages` flag is set in the `BuildOption`
+[`img`](https://github.com/darcnite3000/auto-mail/wiki/Tags-Library#img) is a tag that allows you to stick an image into the content and allows you with the `link` and `linkWrap` flag, wrap the tag with a link or `a` tag. `linkWrap` can also make an image unlinked if the `linkImages` flag is set in the `BuildOption`
 
 
 
