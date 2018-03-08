@@ -73,18 +73,3 @@ using either the `BuildOption`s `link` or the `Props` `link` it builds an anchor
 
 builds an image tag given the `alt` from the `Props` and the given string
 If there is a `link` set on the `Props` or if the `BuildOption` has the `linkImages` being true and the `Props` does not turn this off by setting `linkWrap` false, it will wrap the image with an `a` passing `wrapProps` and `wrapAttrs` to it
-
-#### noOp
-`noOp(): () => string`
-
-function that will eventually give back an empty string
-
-#### ifVersion
-`ifVersion(Version, Tag, Tag): Tag`
-
-if the current `BuildOption`s `version` matches do the first function else the second
-
-#### ifVersionSwitch
-`ifVersionSwitch({[Version]: Tag}, Tag): Tag`
-
-using an object use the keys to match the `BuildOption`s version and do the matching function else the given default
