@@ -1,18 +1,18 @@
 At the core of **auto-mail** is the `config.js` file which is expected to exist in the `src` folder.
-This file is expected to export the [`ConfigObject`](https://github.com/darcnite3000/auto-mail/wiki/Type-Explanation#configobject) which is used by **auto-mail** to build the email html files.
+This file is expected to export the [`ConfigObject`](https://github.com/darcnite3000/auto-mail/wiki/Type-Explanation#configobject) as `config` which is used by **auto-mail** to build the email html files.
 
 ## example config:
 
 ```javascript
-const {
-  cell,
-  columns,
-  rows,
+import {
+  td,
+  table,
   text,
   img
-} = require('../lib/tags')
+} from '../lib/tags'
 
-module.exports = {
+
+export const config = {
   templates: ['src/template.html'],
   defaults: {
     root: 'http://whatever.com/',
@@ -27,27 +27,27 @@ module.exports = {
       options: {
         root: '',
         name: 'bar',
-        link: 'http://other.com',
+        link: 'http://test.com',
         versions: [1, 2, 3]
       },
-      content: columns({
-        style: 'background-color:pink;'
-      }, [
+      content: table({
+          style: 'background-color:pink;',
+          columns: true
+        },
         img({
           linkWrap: true
         }, 'foo'),
-        'baz',
-        cell({}, [text({}, 'foo'), text('bar')])
-      ])
+        td({}, text('foo'), text('bar'))
+      )
     },
     {
       options: {
         name: 'baz'
       },
-      content: rows({
+      content: table({
           style: 'background-color:pink;'
         },
-        cell({}, img({}, 'bar', {
+        td({}, img({}, 'bar', {
           alt: 'foo bar baz'
         }))
       )
@@ -82,5 +82,45 @@ In the above example version I pull the functions to describe the content from `
 
 [`img`](https://github.com/darcnite3000/auto-mail/wiki/Tags-Library#img) is a tag that allows you to stick an image into the content and allows you with the `link` and `linkWrap` flag, wrap the tag with a link or `a` tag. `linkWrap` can also make an image unlinked if the `linkImages` flag is set in the `BuildOption` (the defaults or the build's options)
 
+
+## another example showing JSX
+
+```jsx
+import {
+  tag,
+  text
+} from '../lib/tags'
+
+const Test = (props, ...children) => (options) => props.test
+
+export const config = {
+  templates: ['src/template.html'],
+  defaults: {
+    root: 'http://whatever.com/',
+    name: 'food',
+    title: 'This is a test',
+    blurb: 'check out the latest from here',
+    link: options => '',
+    versions: [],
+    template: 0
+  },
+  builds: [{
+    options: {
+      root: '',
+      name: 'bar',
+      link: 'http://test.com',
+      versions: [1, 2, 3]
+    },
+    content: (
+      <columns style="background-color:pink;">
+        <img linkWrap={true} src="foo" alt="bar" />
+        <cell>{text('foo')}bar</cell>
+        <Test test="foobarbaz" />
+      </columns>
+    )
+  }]
+}
+
+```
 
 
