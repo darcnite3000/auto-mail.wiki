@@ -4,7 +4,13 @@ this file is expected to export the `ConfigObject` which is used by **auto-mail*
 ## example config:
 
 ```javascript
-const { cell, columns, row, text, img } = require('../lib/tags')
+const {
+  cell,
+  columns,
+  rows,
+  text,
+  img
+} = require('../lib/tags')
 
 module.exports = {
   templates: ['src/template.html'],
@@ -17,27 +23,50 @@ module.exports = {
     versions: [],
     template: 0
   },
-  builds: [
-    {
+  builds: [{
       options: {
         root: '',
         name: 'bar',
         link: 'http://other.com',
         versions: [1, 2, 3]
       },
-      content: columns({ style: 'background-color:pink;' }, [
-        img({ linkWrap: true }, 'foo'),
+      content: columns({
+        style: 'background-color:pink;'
+      }, [
+        img({
+          linkWrap: true
+        }, 'foo'),
         cell({}, [text('foo'), text('bar')])
       ])
     },
     {
-      options: { name: 'baz' },
-      content: rows(
-        { style: 'background-color:pink;' },
-        cell({}, img({}, 'bar', { alt: 'foo bar baz' }))
+      options: {
+        name: 'baz'
+      },
+      content: rows({
+          style: 'background-color:pink;'
+        },
+        cell({}, img({}, 'bar', {
+          alt: 'foo bar baz'
+        }))
       )
     }
   ]
 }
+
 ```
+
+this creates the following files:
+ - 'bar_1_email.html'
+ - 'bar_2_email.html'
+ - 'bar_3_email.html'
+ - 'baz_email.html'
+
+bar_[1-3]_email.html are 'versions' of the first build which pass the version id down into the builds options
+baz_email.html is the second build.
+
+a config should have at least one build for auto-mail to work and will pass in the `BuildOption` which is made from the merging defaults and the options in the specific build. 
+
+Note: versions are worked out after the build specific config is worked out and these set the `version` value in the `BuildOption`.
+
 
