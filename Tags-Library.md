@@ -1,4 +1,5 @@
 `lib/tags.js` contains the functions that build the content, the following are exported.
+See the [Type Explanation](https://github.com/darcnite3000/auto-mail/wiki/Type-Explanation) for the descriptions of the types used here 
 
 #### `table(Props, ExpContent, Attrs): Tag`
 
