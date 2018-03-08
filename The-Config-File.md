@@ -1,5 +1,5 @@
-at the core of **auto-mail** is the `config.js` file which is expected to exist in the `src` folder
-this file is expected to export the [`ConfigObject`](https://github.com/darcnite3000/auto-mail/wiki/Type-Explanation#configobject) which is used by **auto-mail** to build the email html files.
+At the core of **auto-mail** is the `config.js` file which is expected to exist in the `src` folder.
+This file is expected to export the [`ConfigObject`](https://github.com/darcnite3000/auto-mail/wiki/Type-Explanation#configobject) which is used by **auto-mail** to build the email html files.
 
 ## example config:
 
