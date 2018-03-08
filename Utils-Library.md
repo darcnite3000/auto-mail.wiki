@@ -1,8 +1,4 @@
-#### `emails(ConfigObject): []EmailObject` [root export]
-
-builds a list of email outputs using both the `build`s and the `versions` to be saved however is needed, giving the name, and path to the mailer.
-`rootFolder` `version` and `templateEmail` are all added in the email build process.
-the `options` for each build are merged with the default values from the `ConfigObject`s `default`
+`lib/utils.js` exports some useful helper functions
 
 ## `lib/utils.js` Useful helper functions
 
