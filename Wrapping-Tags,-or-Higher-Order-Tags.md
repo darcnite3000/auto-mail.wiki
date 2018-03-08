@@ -1,10 +1,15 @@
 the benefit of the `Tag` method allows for the composition and wrapping of smaller `Tag`s into more specific and useful `Tag`s. When a section seems to be repeated or close to being the same but with certain values set Higher Order Tags (HOTs) are recommended, even some of the `Tag`s from the Tag Library are composed of smaller tags.
 
+###Examples
+
+#### `tag`
 The generic `tag` `Tag` which allows you to add and style any html tag both wraps many of the more fancy tags (tr, table, rows, columns, text) and is wrapped by many tags to make it easier to grok the content (p,strong,span,td)
 
-`dwImg`, `dwColumns`, `dwRows` are all HOTs wrapping their base tag and adding a default value for the class (`deviceWidth`).
+#### "deviceWidth" default versions
+`dwImg`, `dwColumns`, `dwRows` are all HOTs wrapping their base Tag and adding a default value for the class (`deviceWidth`). The use of these are to be pulled in and named as the base Tag for cases where a default of deviceWidth is the norm not the exception.
 
-`paddedCellText` started as a HOT extracted from a config's content.
+#### `paddedCellText`
+`paddedCellText` started as a HOT extracted from a config's content where i had to continuously add padding around some entered text, and the left and right being the same.
 
 ```javascript
 function paddedCellText({
@@ -43,7 +48,7 @@ function paddedCellText({
 }
 ```
 
-the original version didn't have the check for innerProps or innerAttrs, that was added in making it more flexible for future use.
+the original version didn't have the check for innerProps or innerAttrs, that was added in making it more flexible for future use. Also added was the left, right default being the sides value.
 
 `ifs` is an internal helper just to cut down on writing
 ```javascript
@@ -52,6 +57,7 @@ function ifs(val, output) {
 }
 ```
 
+#### `siteColumns`
 Another example is `siteColumns` a HOT to describe the case of two linked images side by side with needed classes set, not very complex, but I needed to do the same thing multiple times, and I didn't want to add the boiler plate styling to each by hand. This HOT simplified this for me.
 
 ```javascript
