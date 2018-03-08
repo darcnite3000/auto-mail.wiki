@@ -1,5 +1,5 @@
 at the core of **auto-mail** is the `config.js` file which is expected to exist in the `src` folder
-this file is expected to export the `ConfigObject` which is used by **auto-mail** to build the email html files.
+this file is expected to export the [`ConfigObject`](https://github.com/darcnite3000/auto-mail/wiki/Type-Explanation#configobject) which is used by **auto-mail** to build the email html files.
 
 ## example config:
 
@@ -65,7 +65,7 @@ this creates the following files:
 bar_[1-3]_email.html are 'versions' of the first build which pass the version id down into the builds options
 baz_email.html is the second build.
 
-a config should have at least one build for auto-mail to work and will pass in the `BuildOption` which is made from the merging defaults and the options in the specific build. 
+a config should have at least one build for auto-mail to work and will pass in the [`BuildOption`](https://github.com/darcnite3000/auto-mail/wiki/Type-Explanation#buildoption) which is made from the merging defaults and the options in the specific build. 
 
 Note: versions are worked out after the build specific config is worked out and these set the `version` value in the `BuildOption`.
 
