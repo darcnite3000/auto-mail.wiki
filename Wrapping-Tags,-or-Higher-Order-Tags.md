@@ -1,4 +1,4 @@
-the benefit of the `Tag` method allows for the composition and wrapping of smaller `Tag`s into more specific and useful `Tag`s. When a section seems to be repeated or close to being the same but with certain values set Higher Order Tags (HOTs) are recommended, even some of the `Tag`s from the Tag Library are composed of smaller tags.
+the benefit of the [`Tag`](https://github.com/darcnite3000/auto-mail/wiki/Type-Explanation#tag) method allows for the composition and wrapping of smaller `Tag`s into more specific and useful `Tag`s. When a section seems to be repeated or close to being the same but with certain values set Higher Order Tags (HOTs) are recommended, even some of the `Tag`s from the Tag Library are composed of smaller tags.
 
 ### Examples
 
