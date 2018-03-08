@@ -1,4 +1,4 @@
-`lib/emails.js` is the email building script it only exports the root `emails` function.
+`lib/emails.js` is the email building script it only exports the `emails` function.
 See the [Type Explanation](https://github.com/darcnite3000/auto-mail/wiki/Type-Explanation) for the descriptions of the types used here 
 
 #### emails
