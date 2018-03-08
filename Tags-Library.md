@@ -30,7 +30,9 @@ simple wrapper around `rows` defaulting className to 'deviceWidth'
 #### tag
 `tag(string, Props, ExpContent, Attrs): Tag`
 
-given a tag name essentially wraps the output or passes it on to the specific tag function
+Given a tag name essentially wraps the output or passes it on to the specific tag function.
+Also an attempt to get close to the hypertext format.
+
 
 #### div
 `div(Props, Content, Attrs): Tag`
