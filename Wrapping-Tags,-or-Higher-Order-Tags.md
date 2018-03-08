@@ -1,6 +1,6 @@
 the benefit of the `Tag` method allows for the composition and wrapping of smaller `Tag`s into more specific and useful `Tag`s. When a section seems to be repeated or close to being the same but with certain values set Higher Order Tags (HOTs) are recommended, even some of the `Tag`s from the Tag Library are composed of smaller tags.
 
-###Examples
+### Examples
 
 #### `tag`
 The generic `tag` `Tag` which allows you to add and style any html tag both wraps many of the more fancy tags (tr, table, rows, columns, text) and is wrapped by many tags to make it easier to grok the content (p,strong,span,td)
