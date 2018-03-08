@@ -4,7 +4,7 @@ Auto mail is a script to allow for the building of eDMs quickly and for multiple
 
 The original version of Auto-Mail would run given an input `config.json`, this had the annoyance that I often had to refer to the `buildHtml.js` or my example cheat sheet, whenever i needed to do something slightly different.
 
-This version of Auto-Mail uses a `config.js` instead of json an uses functional components which follow the form of `() => options => other(options)` or `() => options => 'output'` allowing for the current build setup to be passed in. Being a javascript config allows me to create meta functions to wrap the available tag functions to stop heavy duplication within the build config.
+This version of Auto-Mail uses a `config.js` instead of json an uses functional components which follow the form of `() => options => other(options)` or `() => options => 'output'` allowing for the current build setup to be passed in. Being a javascript config allows me to create meta functions to wrap the available tag functions to stop heavy duplication within the build config (see [Wrapping Tags](https://github.com/darcnite3000/auto-mail/wiki/Wrapping-Tags,-or-Higher-Order-Tags)).
 
 # To use
 
