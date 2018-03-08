@@ -7,6 +7,13 @@ The generic `tag` `Tag` which allows you to add and style any html tag both wrap
 
 #### "deviceWidth" default versions
 `dwImg`, `dwColumns`, `dwRows` are all HOTs wrapping their base Tag and adding a default value for the class (`deviceWidth`). The use of these are to be pulled in and named as the base Tag for cases where a default of deviceWidth is the norm not the exception.
+```javascript
+function dwImg(props = {}, content, attrs) {
+  props.className = props.className != undefined ? props.className : 'deviceWidth'
+  return img(props, content, attrs)
+}
+```
+
 
 #### `paddedCellText`
 `paddedCellText` started as a HOT extracted from a config's content where i had to continuously add padding around some entered text, and the left and right being the same.
