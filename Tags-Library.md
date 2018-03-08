@@ -11,10 +11,21 @@ pulls `className: string`, `style: string`, `width: string | int` and `columns: 
 
 simple wrapper around `table` defaulting to rows with the ability to skip the `Props`
 
+#### dwRows
+`dwRows(Props, ExpContent, Attrs): Tag` or `dwRows(ExpContent, Attrs): Tag`
+
+simple wrapper around `rows` defaulting className to 'deviceWidth'
+
 #### columns
 `columns(Props, ExpContent, Attrs): Tag` or `columns(ExpContent, Attrs): Tag`
 
 simple wrapper around `table` defaulting to columns with the ability to skip the `Props`
+
+#### dwColumns
+`dwColumns(Props, ExpContent, Attrs): Tag` or `dwColumns(ExpContent, Attrs): Tag`
+
+simple wrapper around `rows` defaulting className to 'deviceWidth'
+
 
 #### tag
 `tag(string, Props, ExpContent, Attrs): Tag`
@@ -73,3 +84,10 @@ using either the `BuildOption`s `link` or the `Props` `link` it builds an anchor
 
 builds an image tag given the `alt` from the `Props` and the given string
 If there is a `link` set on the `Props` or if the `BuildOption` has the `linkImages` being true and the `Props` does not turn this off by setting `linkWrap` false, it will wrap the image with an `a` passing `wrapProps` and `wrapAttrs` to it
+
+
+#### dwImg
+`dwImg(Props, string, Attrs): Tag`
+
+simple wrapper around `img` defaulting className to 'deviceWidth'
+
