@@ -1,7 +1,5 @@
 `lib/utils.js` exports some useful helper functions
 
-## `lib/utils.js` Useful helper functions
-
 #### `mailerPath(BuildOption): string`
 
 builds mailer path from the given options
