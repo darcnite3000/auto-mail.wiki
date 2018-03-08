@@ -10,6 +10,6 @@ This version of Auto-Mail uses a `config.js` instead of json an uses functional 
 
 1. `yarn install` to install dependacies
 
-2. create a config file that describes the emails to build, the default file to look for is `./src/config.js` but the `yarn build` takes a `--config` option
+2. create a [config file](https://github.com/darcnite3000/auto-mail/wiki/The-Config-File) that describes the emails to build, the default file to look for is `./src/config.js` but the `yarn build` takes a `--config` option
 
 3. `yarn start` to fire up a watch instance that rebuilds the emails on change for files in the `src` directory, and also a browser-sync server that watches for changes in the dist folder
