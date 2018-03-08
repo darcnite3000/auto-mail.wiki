@@ -1,4 +1,4 @@
-`lib/utils.js` exports some useful helper functions
+`lib/utils.js` exports some useful helper functions.
 See the [Type Explanation](https://github.com/darcnite3000/auto-mail/wiki/Type-Explanation) for the descriptions of the types used here 
 
 #### mailerPath
