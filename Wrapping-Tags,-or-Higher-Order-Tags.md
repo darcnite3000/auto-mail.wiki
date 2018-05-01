@@ -2,13 +2,13 @@ the benefit of the [`Tag`](https://github.com/darcnite3000/auto-mail/wiki/Type-E
 
 ### Examples
 
-#### `tag`
-The generic `tag` `Tag` which allows you to add and style any html tag both wraps many of the more fancy tags (tr, table, rows, columns, text) and is wrapped by many tags to make it easier to grok the content (p,strong,span,td)
+#### `Tag`
+The generic `Tag` `Tag` which allows you to add and style any html tag both wraps many of the more fancy tags (tr, table, rows, columns, text) and is wrapped by many tags to make it easier to grok the content (p,strong,span,td)
 
 #### "deviceWidth" default versions
-`dwImg`, `dwColumns`, `dwRows` are all HOTs wrapping their base Tag and adding a default value for the class (`deviceWidth`). The use of these are to be pulled in and named as the base Tag for cases where a default of deviceWidth is the norm not the exception.
+`DWImg`, `DWColumns`, `DWRows` are all HOTs wrapping their base Tag and adding a default value for the class (`deviceWidth`). The use of these are to be pulled in and named as the base Tag for cases where a default of deviceWidth is the norm not the exception.
 ```javascript
-function dwImg(props = {}, content, attrs) {
+function DWImg(props = {}, content, attrs) {
   props.className = props.className != undefined ? props.className : 'deviceWidth'
   return img(props, content, attrs)
 }
@@ -43,10 +43,10 @@ function paddedCellText({
     return td({
         style
       },
-      text(innerProps, content, innerAttrs),
+      Text(innerProps, content, innerAttrs),
       attrs
     )
-  return td({
+  return TD({
       style
     },
     staticContent(content),
@@ -79,17 +79,17 @@ const siteColumns = ({
 }) => columns({
   className: 'deviceWidth'
 }, [
-  cell({
+  Cell({
     className: 'td_block_last',
-  }, img({
+  }, Img({
     className: 'maxWidth',
     link: llink,
     linkWrap: true,
     alt: lalt
   }, limg)),
-  cell({
+  Cell({
     className: 'td_block_last',
-  }, img({
+  }, Img({
     className: 'maxWidth',
     link: rlink,
     linkWrap: true,
