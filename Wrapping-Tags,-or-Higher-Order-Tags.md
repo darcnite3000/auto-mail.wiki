@@ -10,7 +10,7 @@ The generic `Tag` `Tag` which allows you to add and style any html tag both wrap
 ```javascript
 function DWImg(props = {}, content, attrs) {
   props.className = props.className != undefined ? props.className : 'deviceWidth'
-  return img(props, content, attrs)
+  return Img(props, content, attrs)
 }
 ```
 
