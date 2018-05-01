@@ -11,13 +11,15 @@ has the following introspection
 { 
   tag: 'table',
   props:
-   { className: '',
+   { 
+     className: '',
      style: 'color:#ffffff;',
      columns: true,
      width: undefined,
      border: 0,
      cellpadding: 0,
-     cellspacing: 0 },
+     cellspacing: 0 
+  },
   children: [
     {
       tag: 'td',
