@@ -5,10 +5,11 @@ This file is expected to export the [`ConfigObject`](https://github.com/darcnite
 
 ```javascript
 import {
-  td,
-  table,
-  text,
-  img
+  Cell,
+  Columns,
+  Rows,
+  Text,
+  Img
 } from '../lib/tags'
 
 
@@ -30,24 +31,23 @@ export const config = {
         link: 'http://test.com',
         versions: [1, 2, 3]
       },
-      content: table({
-          style: 'background-color:pink;',
-          columns: true
+      content: Columns({
+          style: 'background-color:pink;'
         },
-        img({
+        Img({
           linkWrap: true
         }, 'foo'),
-        td({}, text('foo'), text('bar'))
+        Cell({}, Text('foo'), Text('bar'))
       )
     },
     {
       options: {
         name: 'baz'
       },
-      content: table({
+      content: Rows({
           style: 'background-color:pink;'
         },
-        td({}, img({}, 'bar', {
+        Cell({}, Img({}, 'bar', {
           alt: 'foo bar baz'
         }))
       )
@@ -72,24 +72,21 @@ _**Note:** versions are worked out after the build specific config is worked out
 
 In the above example version I pull the functions to describe the content from `../lib/tags.js` assuming the config is placed in the `src` directory. See the [Tags Library](https://github.com/darcnite3000/auto-mail/wiki/Tags-Library) for descriptions of all exposed functions, i'll explain the ones used below.
 
-[`columns`](https://github.com/darcnite3000/auto-mail/wiki/Tags-Library#columns) creates a `table` which assumes the inner content is a row of `td`s if you want to explicitly describe a `td`s value you use a `cell` or `td` wrapper around the content.
+[`Columns`](https://github.com/darcnite3000/auto-mail/wiki/Tags-Library#columns) creates a `table` which assumes the inner content is a row of `td`s if you want to explicitly describe a `td`s value you use a `cell` or `td` wrapper around the content.
 
-[`rows`](https://github.com/darcnite3000/auto-mail/wiki/Tags-Library#rows) is the same as `columns` but it assumes each content item is it's own row (**nb:** you cannot individually style a `tr` within auto-mail to simplify things)
+[`Rows`](https://github.com/darcnite3000/auto-mail/wiki/Tags-Library#rows) is the same as `columns` but it assumes each content item is it's own row (**nb:** you cannot individually style a `tr` within auto-mail to simplify things)
 
-[`cell`](https://github.com/darcnite3000/auto-mail/wiki/Tags-Library#td-aka-cell) also exported as `td`, is a wrapping tag that gives the option to add style to the `table`'s, `columns`', or `rows`' content
+[`Cell`](https://github.com/darcnite3000/auto-mail/wiki/Tags-Library#td-aka-cell) also exported as `td`, is a wrapping tag that gives the option to add style to the `table`'s, `columns`', or `rows`' content
 
-[`text`](https://github.com/darcnite3000/auto-mail/wiki/Tags-Library#text) is mostly used in the form of `text({}, 'foo')` because this form wraps the content in a div and gives the ability to pass in a [`replacements`](https://github.com/darcnite3000/auto-mail/wiki/Type-Explanation#replacement) object into the props, `text('foo')` is equivalent to `'text'` as all functions in the `tags.js` allow for a `string`, as well as `Tag` functions. (**nb:** `replacedText` is a great tool for creating a `link` function as this expects a `Tag` function or `string`)
+[`Text`](https://github.com/darcnite3000/auto-mail/wiki/Tags-Library#text) is mostly used in the form of `text({}, 'foo')` because this form wraps the content in a div and gives the ability to pass in a [`replacements`](https://github.com/darcnite3000/auto-mail/wiki/Type-Explanation#replacement) object into the props, `text('foo')` is equivalent to `'text'` as all functions in the `tags.js` allow for a `string`, as well as `Tag` functions. (**nb:** `replacedText` is a great tool for creating a `link` function as this expects a `Tag` function or `string`)
 
-[`img`](https://github.com/darcnite3000/auto-mail/wiki/Tags-Library#img) is a tag that allows you to stick an image into the content and allows you with the `link` and `linkWrap` flag, wrap the tag with a link or `a` tag. `linkWrap` can also make an image unlinked if the `linkImages` flag is set in the `BuildOption` (the defaults or the build's options)
+[`Img`](https://github.com/darcnite3000/auto-mail/wiki/Tags-Library#img) is a tag that allows you to stick an image into the content and allows you with the `link` and `linkWrap` flag, wrap the tag with a link or `a` tag. `linkWrap` can also make an image unlinked if the `linkImages` flag is set in the `BuildOption` (the defaults or the build's options)
 
 
-## another example showing JSX
+## another example showing JSX with the `Tag` pragma
 
 ```jsx
-import {
-  tag,
-  text
-} from '../lib/tags'
+import { Tag } from '../lib/tags'
 
 const Test = (props, ...children) => (options) => props.test
 
@@ -114,7 +111,7 @@ export const config = {
     content: (
       <columns style="background-color:pink;">
         <img linkWrap={true} src="foo" alt="bar" />
-        <cell>{text('foo')}bar</cell>
+        <cell>foobar</cell>
         <Test test="foobarbaz" />
       </columns>
     )
@@ -123,4 +120,6 @@ export const config = {
 
 ```
 
+I recommend using the JSX style as it allows you to either stick within the auto-mail library functions, or use the full html levers available. 
+I have deliberately not exported functions to handle `<table>` `<tr>` `<td>` because i find that in most cases i don't want to care about the `tr` tags, and prefer to not have a table to have both columns and rows (i tend to nest columns and rows where needed). However through the `Tag` function you can add any html tags in.
 
