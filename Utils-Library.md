@@ -1,15 +1,45 @@
 `lib/utils.js` exports some useful helper functions.
 See the [Type Explanation](https://github.com/darcnite3000/auto-mail/wiki/Type-Explanation) for the descriptions of the types used here 
 
+#### attrSpread
+`attrSpread(object): string`
+
+turns a list of key pairs (`key:value`) into attributes (`key="value"`)
+
+#### mapOrWrap
+`mapOrWrap(ExpContent, function): Tag`
+
+creates a Tag that will either apply a function to a Tag or map it to each Tag
+
+#### spreadChildren
+`spreadChildren(ExpContent, BuildOption): string`
+
+expands the content passing in the BuildOption
+
+#### flatTag
+`flatTag(Content, BuildOption): string`
+
+returns the result of passing the BuildOption into the content or the content itself turned to a string
+
 #### mailerPath
 `mailerPath(BuildOption): string`
 
 builds mailer path from the given options
 
+#### mapOpt
+`mapOpt(BuildOption): function`
+
+this is a map function used to apply `flatTag` to an list being mapped over
+
 #### mailerName
 `mailerName(BuildOption): string`
 
 builds mailer name from the given options
+
+#### mailerPath
+`mailerPath(BuildOption): string`
+
+builds the mailer path given the options
 
 #### escapeHtml
 `escapeHtml(string, []Replacement): string`
@@ -33,6 +63,16 @@ function that takes a given content and returns a function that returns the give
 `emptyString(): () => string`
 
 function returns a function that returns an empty string
+
+#### flattenArray
+`flattenArray(any[]): any[]`
+
+recursively flattens an array.
+
+#### chunk
+`chunk(any[], int): any[]`
+
+splits an array into chunks
 
 #### ifVersion
 `ifVersion(Version, Tag, Tag): Tag`
